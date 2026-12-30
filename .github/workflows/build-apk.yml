@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - release/airaware-1.0.6-rc-20261230
 
 jobs:
   build:
@@ -27,7 +28,7 @@ jobs:
           java-version: 21
 
       - name: Install npm dependencies
-        run: npm install
+        run: npm ci
 
       - name: Sync Capacitor Android
         run: npx cap sync android
@@ -62,6 +63,7 @@ jobs:
                       android:label="AirAware"
                       android:theme="@style/AppTheme.NoActionBarLaunch"
                       android:launchMode="singleTask"
+                      android:windowSoftInputMode="adjustResize"
                       android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation">
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN" />
@@ -161,14 +163,44 @@ jobs:
           "$APKSIGNER" verify --verbose android/app/build/outputs/apk/release/AirAware-release-signed.apk
           ls -lh android/app/build/outputs/apk/release/AirAware-release-signed.apk
 
+      - name: Verify release identity and permission regression
+        run: |
+          set -euo pipefail
+          AAB=android/app/build/outputs/bundle/release/app-release.aab
+          APK=android/app/build/outputs/apk/release/AirAware-release-signed.apk
+          python3 .github/scripts/verify-permission-metadata.py "$AAB"
+          python3 .github/scripts/verify-permission-metadata.py "$APK"
+          AAPT=$(find "$ANDROID_HOME/build-tools" -name aapt | sort -V | tail -1)
+          "$AAPT" dump badging "$APK" > /tmp/release-badging.txt
+          grep -F "package: name='com.airtrueiq.airaware' versionCode='7' versionName='1.0.6'" /tmp/release-badging.txt
+          grep -F "targetSdkVersion:'36'" /tmp/release-badging.txt
+          grep -F "uses-permission: name='android.permission.CAMERA'" /tmp/release-badging.txt
+          grep -F "uses-permission: name='android.permission.ACCESS_FINE_LOCATION'" /tmp/release-badging.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile
+          aab=Path("android/app/build/outputs/bundle/release/app-release.aab")
+          with zipfile.ZipFile(aab) as z:
+              assert z.testzip() is None
+              for name in ("index.html","localization.production.v82r18.js","location-experience.js"):
+                  assert z.read("base/assets/public/"+name)==Path("www",name).read_bytes(),name
+                  print("Verified release web asset:",name)
+              dex_bytes=sum(n.file_size for n in z.infolist() if n.filename.startswith("base/dex/") and n.filename.endswith(".dex"))
+              assert 0<dex_bytes<10000000
+              assert any(n.startswith("BUNDLE-METADATA/") and n.endswith(("/proguard.map","/mapping.txt")) for n in z.namelist())
+              print("Optimized release DEX bytes:",dex_bytes)
+          PY
+
       - name: Upload signed APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: AirAware-release-signed-apk
           path: android/app/build/outputs/apk/release/AirAware-release-signed.apk
+          retention-days: 7
 
       - name: Upload signed AAB artifact
         uses: actions/upload-artifact@v4
         with:
           name: AirAware-release-signed-aab
           path: android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 7

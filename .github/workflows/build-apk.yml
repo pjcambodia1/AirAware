@@ -62,6 +62,7 @@ jobs:
                       android:label="AirAware"
                       android:theme="@style/AppTheme.NoActionBarLaunch"
                       android:launchMode="singleTask"
+                      android:windowSoftInputMode="adjustResize"
                       android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation">
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN" />

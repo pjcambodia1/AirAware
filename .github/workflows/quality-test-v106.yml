@@ -1,0 +1,201 @@
+name: AirAware 1.0.6 optimized device test
+
+on:
+  push:
+    branches:
+      - quality/airaware-1.0.6-r8-edge-to-edge-20261230
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and verify minified release test APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Configure isolated test package and use debug key only
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re,json
+          p=Path("android/app/build.gradle")
+          s=p.read_text()
+          assert 'versionCode 7' in s and 'versionName "1.0.6"' in s
+          assert 'minifyEnabled true' in s and 'shrinkResources true' in s
+          assert s.count('applicationId "com.airtrueiq.airaware"') == 1
+          s=s.replace('applicationId "com.airtrueiq.airaware"', 'applicationId "com.airtrueiq.airaware.qualitytest"')
+          s,n=re.subn(r'(?ms)^    signingConfigs \{.*?^    \}\n', '', s)
+          assert n == 1
+          assert s.count('signingConfig signingConfigs.release') == 1
+          p.write_text(s.replace('signingConfig signingConfigs.release', 'signingConfig signingConfigs.debug'))
+          p=Path("capacitor.config.json")
+          c=json.loads(p.read_text())
+          c.update(appId="com.airtrueiq.airaware.qualitytest",appName="AirAware Quality Test")
+          p.write_text(json.dumps(c,indent=2)+"\n")
+          PY
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Sync Capacitor Android
+        run: npx cap sync android
+
+      - name: Restore AndroidManifest permissions
+        run: |
+          mkdir -p android/app/src/main
+          cat > android/app/src/main/AndroidManifest.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+              <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+              <uses-permission android:name="android.permission.CAMERA" />
+
+              <uses-feature android:name="android.hardware.camera" android:required="false" />
+              <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+              <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+
+              <application
+                  android:allowBackup="true"
+                  android:icon="@mipmap/ic_launcher"
+                  android:roundIcon="@mipmap/ic_launcher_round"
+                  android:label="AirAware"
+                  android:supportsRtl="true"
+                  android:theme="@style/AppTheme"
+                  android:usesCleartextTraffic="true">
+
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true"
+                      android:label="AirAware"
+                      android:theme="@style/AppTheme.NoActionBarLaunch"
+                      android:launchMode="singleTask"
+                      android:windowSoftInputMode="adjustResize"
+                      android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
+      - name: Restore MainActivity
+        run: |
+          mkdir -p android/app/src/main/java/com/airaware/app
+          cat > android/app/src/main/java/com/airaware/app/MainActivity.java <<'EOF'
+          package com.airaware.app;
+
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {}
+          EOF
+
+      - name: Force install AirAware launcher icon
+        run: |
+          test -f www/airaware-icon.png
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            mkdir -p android/app/src/main/res/mipmap-$d
+            cp www/airaware-icon.png android/app/src/main/res/mipmap-$d/ic_launcher.png
+            cp www/airaware-icon.png android/app/src/main/res/mipmap-$d/ic_launcher_round.png
+          done
+
+      - name: Distinguish launcher label without changing app behavior
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("android/app/src/main/AndroidManifest.xml")
+          s=p.read_text()
+          assert 'android:windowSoftInputMode="adjustResize"' in s
+          assert 'android:label="AirAware"' in s
+          p.write_text(s.replace('android:label="AirAware"', 'android:label="AirAware Quality Test"'))
+          p=Path("android/app/src/main/res/values/strings.xml")
+          p.write_text(p.read_text().replace('>AirAware<','>AirAware Quality Test<').replace('>com.airtrueiq.airaware<','>com.airtrueiq.airaware.qualitytest<'))
+          PY
+
+      - name: Build optimized release APK and bundle
+        run: gradle -p android :app:assembleRelease :app:bundleRelease --no-daemon
+
+      - name: Validate optimization, signing and exact application assets
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          cp android/app/build/outputs/apk/release/app-release.apk output/AirAware-1.0.6-Quality-Test.apk
+          APK=output/AirAware-1.0.6-Quality-Test.apk
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          AAPT=$(find "$ANDROID_HOME/build-tools" -name aapt | sort -V | tail -1)
+          "$APKSIGNER" verify --verbose "$APK"
+          "$AAPT" dump badging "$APK" | tee /tmp/badging.txt
+          grep -F "package: name='com.airtrueiq.airaware.qualitytest' versionCode='7' versionName='1.0.6'" /tmp/badging.txt
+          grep -F "application-label:'AirAware Quality Test'" /tmp/badging.txt
+          python3 - <<'PY' | tee output/Quality-verification.txt
+          import zipfile,re,pathlib,hashlib,json
+          apk=pathlib.Path("output/AirAware-1.0.6-Quality-Test.apk")
+          aab=pathlib.Path("android/app/build/outputs/bundle/release/app-release.aab")
+          baseline=10830376
+          candidate_files=["index.html","localization.production.v82r18.js","location-experience.js"]
+          expected_plugins={"com.capacitorjs.plugins.camera.CameraPlugin","com.capacitorjs.plugins.geolocation.GeolocationPlugin"}
+          with zipfile.ZipFile(apk) as z:
+              assert z.testzip() is None
+              for f in candidate_files:
+                  assert z.read("assets/public/"+f)==pathlib.Path("www/"+f).read_bytes()
+                  print("Exact APK web asset:",f)
+              plugins=json.loads(z.read("assets/capacitor.plugins.json"))
+              assert {p["classpath"] for p in plugins}==expected_plugins
+              dex=b"".join(z.read(n) for n in z.namelist() if re.fullmatch(r"classes\d*\.dex",n))
+              for p in expected_plugins:
+                  assert ("L"+p.replace(".","/")+";").encode() in dex
+                  print("Plugin DEX class retained:",p)
+              assert b"requestPermissions" in dex and b"getCurrentPosition" in dex
+          with zipfile.ZipFile(aab) as z:
+              assert z.testzip() is None
+              dex_bytes=sum(n.file_size for n in z.infolist() if n.filename.startswith("base/dex/") and n.filename.endswith(".dex"))
+              assert dex_bytes>0 and dex_bytes<baseline
+              for f in candidate_files:
+                  assert z.read("base/assets/public/"+f)==pathlib.Path("www/"+f).read_bytes()
+              mappings=[n for n in z.namelist() if n.startswith("BUNDLE-METADATA/") and n.endswith(("/proguard.map","/mapping.txt"))]
+              assert mappings,"No embedded obfuscation mapping found"
+              print("Embedded AAB mapping:",mappings[0])
+          mapping=pathlib.Path("android/app/build/outputs/mapping/release/mapping.txt").read_text()
+          cls=re.findall(r"^([^\s#]+) -> ([^\s]+):$",mapping,re.M)
+          renamed=sum(src!=dst for src,dst in cls)
+          assert renamed>0, "R8 did not rename any mapped classes"
+          print("R8 mapped classes:",len(cls))
+          print("R8 renamed mapped classes:",renamed)
+          print("DEX baseline (bytes):",baseline)
+          print("DEX optimized (bytes):",dex_bytes)
+          print("DEX size reduction (%):",round(100*(1-dex_bytes/baseline),2))
+          print("Under 10,000,000 bytes:",dex_bytes<10000000)
+          for name in ["com.google.android.material.bottomsheet.BottomSheetDialog","com.google.android.material.internal.EdgeToEdgeUtils","com.google.android.material.sidesheet.SheetDialog"]:
+              print("Material class present in R8 mapping:",name,any(src==name for src,dst in cls))
+          print("APK SHA-256:",hashlib.sha256(apk.read_bytes()).hexdigest())
+          print("Test app: debug-key-signed optimized release; NOT for Google Play.")
+          PY
+
+      - name: Upload installable test APK and verification results
+        uses: actions/upload-artifact@v4
+        with:
+          name: AirAware-1.0.6-Quality-Test
+          path: output/
+          if-no-files-found: error
+          retention-days: 7

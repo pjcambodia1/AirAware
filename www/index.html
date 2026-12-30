@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AirAware v82r17</title>
+<title>AirAware v82r18</title>
 <style>
   body{margin:0;background:radial-gradient(circle at top,#ffffff 0,#eef6ff 38%,#e8edf5 100%);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#0f172a}
   .app{max-width:480px;margin:auto;padding:16px}
@@ -265,6 +265,51 @@ body{padding-top:calc(var(--apkSafeTop) + env(safe-area-inset-top, 0px));box-siz
 .licenseGateActions button{margin-top:0}
 .licenseTinyBtn{font-size:11px;border:0;background:transparent;color:#64748b;text-decoration:underline;padding:4px;margin-top:6px;width:auto;box-shadow:none}
 
+/* AIRAWARE_I18N_V1 */
+.languageControl{display:flex;align-items:center;gap:8px;margin:8px 0 10px;font-size:12px;color:#64748b;font-weight:800}
+.languageControl select{width:auto;min-width:145px;padding:8px 10px;border-radius:12px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-weight:800}
+
+.airResponseCard{background:#fff;border:1px solid #dbe3ec;border-radius:20px;padding:12px;margin-top:12px;box-shadow:0 7px 18px rgba(15,23,42,.05)}
+.airResponseTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.airResponseLabel{font-size:11px;color:#64748b;font-weight:900;letter-spacing:.45px;text-transform:uppercase}
+.airResponseCode{min-width:48px;text-align:center;border-radius:999px;padding:7px 10px;font-size:15px;font-weight:950;background:#e2e8f0;color:#334155}
+.airResponseTitle{font-size:16px;font-weight:950;margin-top:7px;color:#0f172a}
+.airResponseDetail{font-size:12px;line-height:1.45;color:#475569;margin-top:4px}
+.airResponseCard.mountain{border-color:#fdba74;background:#fff7ed}.airResponseCard.mountain .airResponseCode{background:#c2410c;color:#fff}
+.airResponseCard.valley{border-color:#93c5fd;background:#eff6ff}.airResponseCard.valley .airResponseCode{background:#1d4ed8;color:#fff}
+.airResponseCard.rapid{box-shadow:0 0 0 2px rgba(239,68,68,.10),0 8px 22px rgba(15,23,42,.06)}
+.airResponsePattern{display:none;margin-top:10px;padding:10px;border:1px solid rgba(148,163,184,.35);border-radius:14px;background:rgba(255,255,255,.72)}
+.airResponsePattern.active{display:block}
+.airResponsePatternTitle{font-size:11px;font-weight:950;color:#334155;text-transform:uppercase;letter-spacing:.35px}
+.airResponsePatternStatus{font-size:13px;font-weight:950;color:#0f172a;margin-top:4px}
+.airResponsePatternDetail{font-size:11px;line-height:1.4;color:#64748b;margin-top:3px}
+/* Customer-facing location controls; advanced verification and the Hero stay intact. */
+#aaLocationPanel{padding:10px 13px;border:1px solid #d6e5ec}
+#aaLocationPanel details>summary{cursor:pointer;display:flex;align-items:center;gap:10px;list-style:none;min-height:44px}
+#aaLocationPanel details>summary::-webkit-details-marker{display:none}
+#aaLocationPanel details>summary:focus-visible{outline:2px solid #0e7490;border-radius:9px}
+#aaLocationPanel .aaViewing{flex:1;min-width:0}
+#aaLocationPanel .aaPlaceGlyph{display:grid;place-items:center;width:34px;height:34px;background:#e8f9f6;border-radius:11px;font-size:18px}
+#aaLocationPanel .aaViewName{font-size:15px;font-weight:900;line-height:1.3;overflow-wrap:anywhere;display:block}
+#aaLocationPanel .aaViewState{font-size:11px;color:#475569;line-height:1.35;display:block}
+#aaLocationPanel .aaLocArrow{font-size:20px;color:#64748b;transition:transform .2s}
+#aaLocationPanel details[open] .aaLocArrow{transform:rotate(180deg)}
+#aaLocationPanel .aaLocChoices{border-top:1px solid #e2e8f0;margin-top:7px;padding-top:10px}
+#aaLocationPanel .aaLocChoices button{margin:5px 0;padding:10px 11px;font-size:12px;border-radius:12px}
+#aaLocationPanel .aaLocGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#aaLocationPanel .aaLocGrid button{margin:0}
+#aaLocationPanel .aaLocInfo{font-size:11px;color:#64748b;line-height:1.4;margin:6px 0}
+#aaLocationPanel .aaLocSearch{background:#f5f9fc;border:1px solid #d5e4ed;border-radius:13px;padding:10px;margin-top:9px}
+#aaLocationPanel .aaLocSearch label{display:block;margin:7px 0 2px;color:#334155;font-weight:800}
+#aaLocationPanel .aaLocSearch input{box-sizing:border-box;width:100%;font-weight:600}
+#aaLocationPanel .aaLocStatus{font-size:11px;color:#334155;line-height:1.4;margin-top:8px}
+#aaLocationPanel .aaLocReturn{margin:7px 0 0!important;background:#f0fdf4!important;color:#166534!important;border:1px solid #86efac!important;box-shadow:none!important;font-size:12px!important;padding:8px!important}
+#aaLocationPanel .aaLocHomeAction{margin-top:8px!important;background:#f0f9ff!important;color:#075985!important;border:1px solid #bae6fd!important;box-shadow:none!important}
+#aaLocationPanel [hidden]{display:none!important}
+#aaAdvancedLocation>summary{cursor:pointer;font-weight:850;font-size:13px;list-style:none}
+#aaAdvancedLocation>summary::-webkit-details-marker{display:none}
+#aaAdvancedLocation .aaAdvancedBody{margin-top:12px}
+
 </style>
 </head>
 <body>
@@ -289,10 +334,51 @@ body{padding-top:calc(var(--apkSafeTop) + env(safe-area-inset-top, 0px));box-siz
 
 <div id="pullRefreshHint" class="pullRefreshHint">Pull to refresh live air data</div>
 <div class="app">
-  <h1>AirAware <span style="font-size:15px;color:#2563eb;vertical-align:middle">v82r17</span></h1>
+  <h1>AirAware <span style="font-size:15px;color:#2563eb;vertical-align:middle">v82r18</span></h1>
   <div class="muted" id="locationLine">No live data loaded</div>
   <button class="light" onclick="openGuideLegend()">Guide / Legend / Terms</button>
 
+  <div class="languageControl"><label for="airawareLanguageSelect">Language</label><select id="airawareLanguageSelect" onchange="setAirAwareLanguage(this.value)"><option value="auto">Automatic</option><option value="en">English</option><option value="es">Spanish</option><option value="pt">Portuguese</option><option value="ja">Japanese</option></select></div>
+
+  <!-- A clear, optional location switcher. The approved Hero below is not redesigned. -->
+  <section class="card" id="aaLocationPanel" aria-label="Atmospheric location">
+    <details id="aaLocationChooser">
+      <summary aria-label="View or change AirAware location">
+        <span class="aaPlaceGlyph" aria-hidden="true">📍</span>
+        <span class="aaViewing"><span id="aaViewingCity" class="aaViewName">Choose your location</span>
+        <span id="aaViewingMode" class="aaViewState">Home, phone GPS or another place</span></span>
+        <span class="aaLocArrow" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="aaLocChoices">
+        <div class="aaLocInfo" id="aaLocationHelp">Choose where to check the atmosphere. Your home stays saved.</div>
+        <button type="button" class="light" id="aaHomeBtn">⌂ My Home <span id="aaHomeName"></span></button>
+        <div class="aaLocGrid">
+          <button type="button" class="light" id="aaHereBtn">◎ Where I Am (GPS)</button>
+          <button type="button" class="light" id="aaOtherBtn">⌕ Other Place</button>
+        </div>
+        <div id="aaHomeSetup" hidden>
+          <div class="aaLocInfo">Set your usual home once; AirAware will remember it.</div>
+          <div class="aaLocGrid">
+            <button type="button" id="aaSetGpsHome">Use GPS as Home</button>
+            <button type="button" id="aaSetCityHome">Type Home City</button>
+          </div>
+        </div>
+        <form id="aaLocationSearch" class="aaLocSearch" hidden>
+          <strong id="aaSearchTitle">Explore another city</strong>
+          <label for="aaSimpleCity">City</label><input id="aaSimpleCity" autocomplete="address-level2" placeholder="Jacksonville" required />
+          <div class="aaLocGrid">
+            <div><label for="aaSimpleState">State / Region</label><input id="aaSimpleState" autocomplete="address-level1" placeholder="North Carolina" /></div>
+            <div><label for="aaSimpleCountry">Country</label><input id="aaSimpleCountry" autocomplete="country-name" placeholder="United States" required /></div>
+          </div>
+          <button type="submit" id="aaSearchSubmit">Check this place</button>
+          <div class="aaLocInfo">This does not change your home. Include a state/region when cities share a name.</div>
+        </form>
+        <button type="button" class="aaLocHomeAction" id="aaSaveHomeBtn" hidden>Set this verified location as My Home</button>
+      </div>
+    </details>
+    <button type="button" class="aaLocReturn" id="aaReturnHomeBtn" hidden>← Return Home</button>
+    <div id="aaLocationStatus" class="aaLocStatus" role="status" aria-live="polite">Choose a location to load live conditions.</div>
+  </section>
   <div class="hero" id="hero">
     <div class="muted" style="color:#cbd5e1">AirAware Score</div>
     <div class="scoreRow"><div class="score" id="score">—</div><div class="scoreLocationWrap"><div class="scoreCity" id="scoreCity">—</div><div class="scoreCountry" id="scoreCountry">—</div></div></div>
@@ -309,6 +395,23 @@ body{padding-top:calc(var(--apkSafeTop) + env(safe-area-inset-top, 0px));box-siz
   </div>
 
   
+  <div class="airResponseCard" id="airResponseCard">
+    <div class="airResponseTop">
+      <div class="airResponseLabel">Atmospheric Response Alert</div>
+      <div class="airResponseCode" id="airResponseCode">—</div>
+    </div>
+    <div class="airResponseTitle" id="airResponseTitle">No active HAR / HAS / LAR / LAS alert.</div>
+    <div class="airResponseDetail" id="airResponseDetail">A classification appears only when verified atmospheric movement supports it.</div>
+
+    <div class="airResponsePattern" id="airResponsePattern">
+      <div class="airResponsePatternTitle">PPD / divergence</div>
+      <div class="airResponsePatternStatus" id="airResponsePpdStatus">Awaiting current transition-pattern evaluation.</div>
+      <div class="airResponsePatternDetail" id="airResponsePpdDetail">The existing AirAware PPD / Inverse PPD state machine is used here; no separate transition math is introduced.</div>
+    </div>
+
+    <div class="small" style="margin-top:6px">Atmospheric classification only — not a medical diagnosis.</div>
+  </div>
+
   <div class="pldPatchCard" id="pldPatchCard">
     <div class="pldPatchTop">
       <div>
@@ -320,7 +423,8 @@ body{padding-top:calc(var(--apkSafeTop) + env(safe-area-inset-top, 0px));box-siz
     <button class="light" onclick="openPldTrend()">View Body Sensitivity & 6-Hour Trend</button>
   </div>
 
-<div class="card">
+<details class="card" id="aaAdvancedLocation">
+    <summary>Advanced Location Settings · GPS/manual source verification ▾</summary><div class="aaAdvancedBody">
     <b>Location / weather controls</b>
     <div class="small" style="margin-top:6px">GPS and typed location can both stay available. When they are close, the app treats them as a validated pair. If they are far apart, the active loaded source is used and the other is flagged as intentional travel/VPN/mismatch.</div>
     <div class="row">
@@ -344,7 +448,8 @@ body{padding-top:calc(var(--apkSafeTop) + env(safe-area-inset-top, 0px));box-siz
       <div class="status" id="locationAudit">Active source: none. Load GPS or typed location.</div>
     </div>
     <div class="status" id="mainStatus">Ready. No score will be shown until verified data loads.</div>
-  </div>
+    </div>
+  </details>
 
   <div class="card">
     <b>Data Verification Panel</b>
@@ -762,6 +867,7 @@ body{padding-top:calc(var(--apkSafeTop) + env(safe-area-inset-top, 0px));box-siz
   </div>
 </div>
 
+<script src="localization.production.v82r18.js"></script>
 <script>
 
 async function getBestPositionForApk(){
@@ -796,6 +902,8 @@ async function getBestPositionForApk(){
 // AirAware v82r12 + dynamic DA switch + timestamped report page + AirTrueIQ OpenAI API endpoint.
 const R_D=287.05, R_V=461.5, RHO_0=1.225;
 let personalSensitivity = 0; let latestDeltaH = null; let latestDelta30 = null; let latestEffect = 'No Data';
+let aaWeatherRequestSequence = 0;
+let aaLastAtmosphereCoordinates = null;
 let gpsCoords = null;
 let manualCoords = null;
 let isDestinationSearch = false;
@@ -1470,7 +1578,7 @@ function buildAirAwarePayload(){
   const bp=bpLoadFactor();
   const pulseTxt=document.getElementById('pulseVal')?.innerText||'';
   const payload={
-    appVersion:'v82r17',
+    appVersion:'v82r18',
     ageGroup: document.getElementById('ageGroup')?.value || 'adult',
     bpProfile: classifiedBpProfile(),
     systolic: parseInt(document.getElementById('sigSys')?.value || 0) || null,
@@ -1514,7 +1622,7 @@ function buildAirAwarePayload(){
     payload.transitionPattern = transition;
     if(payload.transitionPattern && flip) payload.transitionPattern.flipFlop = flip;
     payload.aiSummary = {
-      appVersion:'v82r17',
+      appVersion:'v82r18',
       location: {
         city: plainText(document.getElementById('scoreCity')?.innerHTML)||'',
         country: plainText(document.getElementById('scoreCountry')?.innerHTML)||'',
@@ -1753,7 +1861,7 @@ async function generateWellnessReport(force=false){
     } else {
       payload = {
         source: 'AirAware APK',
-        version: 'v82r17',
+        version: 'v82r18',
         locationLine: document.getElementById('locationLine')?.innerText || '',
         score: document.getElementById('score')?.innerText || '',
         city: document.getElementById('scoreCity')?.innerText || '',
@@ -2157,6 +2265,83 @@ function dynamicLabel(){
   const dir=latestDaVelocity>0?'ascending':latestDaVelocity<0?'descending':'flat';
   return `Dynamic DA: ${latestDynamicTrigger} • ${dir} • V ${latestDaVelocity.toFixed(1)} m/hr • A ${latestDaAcceleration===null?'—':latestDaAcceleration.toFixed(1)} m/hr²${latestTransitionFlip?' • flip YES':''}`;
 }
+/* v82r18 response classification: existing movement thresholds; no score/PLD changes. */
+function responseDirectionFromExistingSignals(dH,d30,airDyn){
+  const shift24=Number(dH), shift30=Number(d30), v=Number(airDyn?.velocity);
+
+  // Direction coherence rule: the same tangible 24-hour DA direction that drives
+  // the Hero Mountain / Valley Effect is authoritative for H vs L classification.
+  // Short-term 30-minute / dynamic-DA signals still determine RAPIDNESS below, but
+  // they must not flip HAS/HAR into LAS/LAR while the active Hero effect is Mountain,
+  // or vice versa. When the 24-hour tangible threshold is not active, fall back to
+  // the existing short-term transition signals so genuine intra-hour alerts remain.
+  if(Number.isFinite(shift24) && Math.abs(shift24)>=30) return Math.sign(shift24);
+  if(Number.isFinite(shift30) && Math.abs(shift30)>=15) return Math.sign(shift30);
+  if(Number.isFinite(v) && Math.abs(v)>=20) return Math.sign(v);
+  return 0;
+}
+function classifyAirAwareResponse(dH,d30,airDyn){
+  const shift24=Number(dH), shift30=Number(d30), v=Number(airDyn?.velocity);
+  const supported =
+    (Number.isFinite(shift24) && Math.abs(shift24)>=30) ||
+    (Number.isFinite(shift30) && Math.abs(shift30)>=15) ||
+    (Number.isFinite(v) && Math.abs(v)>=20) ||
+    !!airDyn?.transition;
+  if(!supported) return {active:false,code:null,title:'No active HAR / HAS / LAR / LAS alert.',detail:'A classification appears only when verified atmospheric movement supports it.',effect:'Stable',rapid:false};
+  const dir=responseDirectionFromExistingSignals(dH,d30,airDyn);
+  if(!dir) return {active:false,code:null,title:'No active HAR / HAS / LAR / LAS alert.',detail:'A classification appears only when verified atmospheric movement supports it.',effect:'Stable',rapid:false};
+
+  // Existing AirAware thresholds only: 30 m/30 min is already "rapid" in volatilityClass;
+  // STRONG / TRANSITION are existing dynamic-DA states.
+  const rapid = (Number.isFinite(shift30) && volatilityClass(shift30)==='rapid') || airDyn?.trigger==='STRONG' || airDyn?.trigger==='TRANSITION';
+  const mountain=dir>0; // rising density altitude = thinner/lower-density air direction
+  const code=mountain ? (rapid?'HAR':'HAS') : (rapid?'LAR':'LAS');
+  const titles={
+    HAR:'High-Altitude Rapid Reaction', HAS:'High-Altitude Sensitivity',
+    LAR:'Low-Altitude Rapid Reaction', LAS:'Low-Altitude Sensitivity'
+  };
+  const details={
+    HAR:'Rapid thinner-air transition detected. Mountain Effect direction is active; low-BP-sensitive users may notice this transition more.',
+    HAS:'Thinner-air sensitivity pattern detected. Mountain Effect direction is active without a rapid-transition trigger.',
+    LAR:'Rapid denser-air transition detected. Valley Effect direction is active; high-BP-sensitive users may notice this transition more.',
+    LAS:'Denser-air sensitivity pattern detected. Valley Effect direction is active without a rapid-transition trigger.'
+  };
+  return {active:true,code,title:titles[code],detail:details[code],effect:mountain?'Mountain Effect':'Valley Effect',rapid};
+}
+function renderAirResponsePpdInsight(ppdOverride){
+  const box=document.getElementById('airResponsePattern');
+  const status=document.getElementById('airResponsePpdStatus');
+  const detail=document.getElementById('airResponsePpdDetail');
+  if(!box||!status||!detail) return;
+  const c=window.airAwareClassification||{};
+  if(!c.active){ box.classList.remove('active'); return; }
+  box.classList.add('active');
+  let ppd=ppdOverride;
+  if(!ppd){ try{ ppd=(typeof detectPostPeakDivergence==='function')?detectPostPeakDivergence():null; }catch(e){ ppd=null; } }
+  if(ppd){
+    const label=ppd.transitionPattern||ppd.type||ppd.status||'No active PPD';
+    status.textContent=label;
+    detail.textContent=ppd.summary||'The current timestamped trend does not show an active PPD / Inverse PPD divergence.';
+  }else{
+    status.textContent='PPD / divergence unavailable';
+    detail.textContent='Awaiting enough timestamped AirAware trend data to evaluate the existing PPD / Inverse PPD state machine.';
+  }
+}
+function renderAirAwareResponseClassification(c){
+  const card=document.getElementById('airResponseCard');
+  const code=document.getElementById('airResponseCode');
+  const title=document.getElementById('airResponseTitle');
+  const detail=document.getElementById('airResponseDetail');
+  if(!card||!code||!title||!detail) return;
+  const x=c||{active:false};
+  card.className='airResponseCard'+(x.active?(x.effect==='Mountain Effect'?' mountain':' valley')+(x.rapid?' rapid':''):'');
+  code.textContent=x.code||'—';
+  title.textContent=x.title||'No active HAR / HAS / LAR / LAS alert.';
+  detail.textContent=x.detail||'A classification appears only when verified atmospheric movement supports it.';
+  if(!x.active) document.getElementById('airResponsePattern')?.classList.remove('active');
+  // PPD rendering is performed by the existing updatePpdDisplay hook, not a new state evaluation.
+}
+
 function nearest(times, targetMs){
   let bi=0, bd=Infinity;
   for(let i=0;i<times.length;i++){ const d=Math.abs(new Date(times[i]).getTime()-targetMs); if(d<bd){bd=d;bi=i;} }
@@ -2370,11 +2555,73 @@ function buildPldTrend6h(w, nowMs){
   return points;
 }
 
+// A location transition invalidates the old city's UI before fetching the next city's conditions.
+// No wearable baselines, saved readings, PLD formulas or Hero geometry are modified.
+function aaClearLocationReadings(nextLabel){
+  window.pldMetrics=null;window.pldTrend6h=[];window.airAwareClassification=null;
+  latestElevation=null;latestDensityAltitude=null;latestDaBurden=null;
+  latestDeltaH=null;latestDelta30=null;latestDaVelocity=null;latestDaAcceleration=null;
+  latestTransitionFlip=false;latestDynamicAdjustment=0;latestDynamicTrigger='OFF';latestEffect='No Data';
+  latestFreshLabel=null;latestSourceType=null;latestLocationLabel=null;
+  const hero=document.getElementById('hero');if(hero)hero.className='hero';
+  const placeholders={
+    score:'—',scoreCity:'Loading…',scoreCountry:'',locationLine:'Awaiting verified source',effectTitle:'Loading atmospheric conditions',
+    effectMsg:'Checking '+esc(nextLabel||'the selected place')+' before showing the new score.',
+    heroDayNight:'—',heroTerrain:'—',heroPldRatio:'PLD —',heroDensity:'—',heroElevation:'—',
+    highBp:'—',lowBp:'—',bpEffect:'Waiting for new location',
+    confidenceBadge:'Awaiting verified source',src:'—',fresh:'—',conf:'—',
+    times:'—',raw:'—',computed:'—',d30:'—',trend30:'—',signal30:'—'
+  };
+  for(const [id,value] of Object.entries(placeholders))setText(id,value);
+  
+  renderAirAwareResponseClassification({active:false,code:null,title:'Awaiting '+(nextLabel||'location')+' readings',detail:'Previous location alerts have been cleared.'});
+  if(typeof renderPldTrend==='function')renderPldTrend();
+  if(typeof updateSensitivity==='function')updateSensitivity();
+}
+window.AirAwareLocationBridge={
+  prepare(label){aaWeatherRequestSequence++;aaClearLocationReadings(label);},
+  async gps(){
+    const p=await getBestPositionForApk();
+    return {lat:p.coords.latitude,lon:p.coords.longitude,label:'Phone GPS'};
+  },
+  async search(city,state,country){
+    const query=String(city||'').trim(),region=String(state||'').trim(),nation=String(country||'').trim();
+    if(!query||!nation)throw new Error('Enter a city and country.');
+    const g=await fetchJson('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(query)+'&count=40&language=en&format=json',12000);
+    let results=Array.isArray(g.results)?g.results:[];
+    results=results.filter(x=>countryMatches(x.country,x.country_code,nation));
+    if(region)results=results.filter(x=>stateMatches(x,region));
+    if(!results.length)throw new Error('Location not found: '+[query,region,nation].filter(Boolean).join(', ')+'. Check the region/country.');
+    const exact=results.find(x=>normText(x.name)===normText(query))||results[0];
+    return {lat:exact.latitude,lon:exact.longitude,label:[exact.name,exact.admin1,exact.country].filter(Boolean).join(', '),
+      city:exact.name,stateRegion:exact.admin1||region,country:exact.country||nation};
+  },
+  async select(location,kind,view){
+    const lat=Number(location?.lat),lon=Number(location?.lon);
+    if(!Number.isFinite(lat)||!Number.isFinite(lon))throw new Error('Location coordinates unavailable.');
+    const label=String(location.label||'Selected location');
+    if(kind==='gps'){gpsCoords={lat,lon,label};activeLocationSource='gps';isDestinationSearch=false;}
+    else{manualCoords={lat,lon,label};activeLocationSource='manual';isDestinationSearch=view==='other';}
+    lastElevationPromptKey=null;updateLocationAudit();
+    return loadForCoords(lat,lon,label,kind==='gps'?'GPS':'Manual input');
+  },
+  status(){return {activeSource:activeLocationSource,label:latestLocationLabel};}
+};
+
 async function loadForCoords(lat,lon,label,confidenceBase){
+  const requestId=++aaWeatherRequestSequence;
+  const key=Number(lat).toFixed(4)+','+Number(lon).toFixed(4);
+  if(aaLastAtmosphereCoordinates!==key){
+    // Session fallback velocity must never bridge two different cities.
+    window.prevDAForDynamic=null;window.prevTimeForDynamic=null;window.prevVelocityForDynamic=null;
+    aaLastAtmosphereCoordinates=key;
+  }
+  aaClearLocationReadings(label);
   setText("mainStatus","Checking verified meteo sources...");
   setText("verifyStatus","Verifying primary/backup meteo data before calculation...");
   try{
     const [meteo,elev]=await Promise.all([fetchVerifiedMeteoChain(lat,lon),getElevation(lat,lon)]);
+    if(requestId!==aaWeatherRequestSequence)return;
     const w=meteo.weather;
     const meteoProvider=meteo.provider;
     const meteoAudit=meteo.audit || [];
@@ -2428,6 +2675,9 @@ async function loadForCoords(lat,lon,label,confidenceBase){
     // v53 dynamics are mainly for BP/body/report, and only act as confirmation for top-end score behavior.
     sc = score(dH, d30, rhoNow-rhoOld, nowObj.pressureHpa-oldObj.pressureHpa, airDyn);
     if(window.pldMetrics) window.pldMetrics.score = sc;
+    const responseClass=classifyAirAwareResponse(dH,d30,airDyn);
+    window.airAwareClassification=responseClass;
+    renderAirAwareResponseClassification(responseClass);
 
 
     const effect=Math.abs(dH)<30?"Stable":dH>=30?"Mountain Effect":"Valley Effect";
@@ -2476,8 +2726,12 @@ async function loadForCoords(lat,lon,label,confidenceBase){
     updateBpTraffic(daBurden, dH, d30);
 
     setText("mainStatus", `<span class="ok">Live data loaded.</span> Weather verified through <b>${esc(meteoProvider ? meteoProvider.name : 'meteo provider')}</b>; PLD source is <b>${esc(activeLocationSource)}</b>.`); updateLocationAudit(); updateSensitivity();
+    window.AirAwareLocationExperience?.onLoaded?.({label,lat,lon,source:activeLocationSource});
   }catch(err){
+    if(requestId!==aaWeatherRequestSequence)return;
+    aaClearLocationReadings(label);
     setError(err.name==="AbortError"?"API timed out after 12 seconds. Try again or use another network/browser.":(err.message||err));
+    window.AirAwareLocationExperience?.onFailed?.(err.message||String(err));
   }
 }
 
@@ -2768,12 +3022,7 @@ function initAirAwareV38(){
   setText("verifyStatus", "<span class='warn'>Waiting for verified live weather.</span> Current location does not require city/state/country blanks.");
   setText("confidenceBadge", "Awaiting verified source");
   ["zHead","zEarL","zEarR","zSinus","zLungs","zLungs2","zHeart","zHandL","zHandR","zFingerL","zFingerR","zLegL","zLegR","zFeetL","zFeetR"].forEach(id=>setZone(id,0));
-  setTimeout(()=>{
-    if(navigator.geolocation){
-      setText("mainStatus", "Ready. Auto-checking current location; approve GPS or use typed travel city.");
-      useGps();
-    }
-  }, 500);
+  setTimeout(()=>window.AirAwareLocationExperience?.startup?.(),500);
 }
 
 function checkDisclaimer(){
@@ -3109,9 +3358,36 @@ function drawPldTable(){
   if(!pts.length){ tb.innerHTML='<tr><td colspan="5" style="text-align:center">Awaiting live data</td></tr>'; return; }
   tb.innerHTML=pts.map(p=>`<tr><td>${p.label}</td><td>${pldFmt(p.airDensity,3)}</td><td>${Math.round(p.densityAltitude)} m DA</td><td>${pldMda(p.pld24)}</td><td>${pldFmt(p.score,2)}</td></tr>`).join('');
 }
+/* v82r18 display-coherence repair.
+   The PLD gauge/load calculation remains exactly pldImpact(). When the already-existing
+   HAR/HAS/LAR/LAS classifier is active, the compact Body Sensitivity label must not say
+   STABLE / below tangible threshold. This is a presentation synchronization only; it does
+   not change AirAware score, density altitude, PLD, PPD, dynamic-DA thresholds, or gauge pos. */
+function coherentPldImpactDisplay(rawImpact, metrics){
+  const imp=rawImpact || {level:'—',pos:0,note:'Awaiting verified PLD data.',active:false,driver:'No live PLD data'};
+  const c=window.airAwareClassification || {};
+  if(!metrics || !c.active || imp.level!=='STABLE') return imp;
+
+  const d24=Math.abs(Number(metrics.shift24)||0);
+  const d30=Math.abs(Number(metrics.shift30)||0);
+  const vel=Math.abs(Number(metrics.daVelocity)||0);
+  let thresholdText='existing AirAware transition condition is active';
+  if(d24>=30) thresholdText='24-hour tangible threshold is met';
+  else if(d30>=15) thresholdText='30-minute transition threshold is met';
+  else if(vel>=20) thresholdText='dynamic-DA velocity transition threshold is met';
+  else if(metrics.transitionFlip) thresholdText='existing dynamic-DA transition flag is active';
+
+  return {
+    ...imp,
+    level:'NOTICE',
+    note:`${c.code||'Transition'} ${c.effect||''}: ${thresholdText}. Body Sensitivity display is synchronized to the active atmospheric transition; PLD/gauge mathematics are unchanged. Driver: ${imp.driver}.`,
+    transitionDisplayActive:true
+  };
+}
+
 function renderPldTrend(){
-  const m=pldM(), imp=pldImpact(), pts=pldT();
-  drawPldGauge(imp.pos, !!m);
+  const m=pldM(), rawImp=pldImpact(), imp=coherentPldImpactDisplay(rawImp,m), pts=pldT();
+  drawPldGauge(rawImp.pos, !!m);
 
   const level=document.getElementById('pldLevel'); if(level) level.textContent=imp.level;
   const note=document.getElementById('pldGaugeNote'); if(note) note.textContent=imp.note;
@@ -3121,16 +3397,16 @@ function renderPldTrend(){
 
   const i30=document.getElementById('pld30'); if(i30) i30.textContent=m?pldMda(m.shift30):'—';
   const i24=document.getElementById('pld24'); if(i24) i24.textContent=m?pldMda(m.shift24):'—';
-  const win=document.getElementById('pldWindow'); if(win) win.textContent=imp.active?'Active':'Watch';
+  const win=document.getElementById('pldWindow'); if(win) win.textContent=imp.transitionDisplayActive?'Active transition':rawImp.active?'Active':'Watch';
 
   const label=document.getElementById('pldWindowLabel');
   if(label) label.textContent=pts.length?`6-hour local-time window: ${pts[0].label} → ${pts[pts.length-1].label}`:'6-hour local-time PLD / air density window';
 
   const driverLine=document.getElementById('pldDriverLine');
-  if(driverLine) driverLine.textContent = m ? `Gauge driver: ${imp.driver}` : 'Gauge driver: awaiting live PLD data';
+  if(driverLine) driverLine.textContent = m ? `Gauge driver: ${rawImp.driver}` : 'Gauge driver: awaiting live PLD data';
 
   const alert=document.getElementById('pldAlert');
-  if(alert) alert.textContent=m?(imp.active?'Recent PLD movement may still affect body response even when current score appears lower.':'Live PLD movement is being tracked. No synthetic spike is being shown.'):'Load verified weather data first. No PLD values are being guessed.';
+  if(alert) alert.textContent=m?(imp.transitionDisplayActive?'An active AirAware transition is present. The PLD gauge still shows its independently calculated load position.':rawImp.active?'Recent PLD movement may still affect body response even when current score appears lower.':'Live PLD movement is being tracked. No synthetic spike is being shown.'):'Load verified weather data first. No PLD values are being guessed.';
 
   drawPldGraph();
   drawPldTable();
@@ -3164,7 +3440,9 @@ async function airawarePullRefreshNow(){
     hint.classList.add('show');
   }
   try{
-    if(typeof useGps === 'function'){
+    if(window.AirAwareLocationExperience?.refreshCurrent){
+      await window.AirAwareLocationExperience.refreshCurrent();
+    } else if(typeof useGps === 'function'){
       await useGps();
     } else if(typeof loadCurrentLocation === 'function'){
       await loadCurrentLocation();
@@ -3262,18 +3540,19 @@ function collectPldTrendRows(){
   - PPD-Recovery means density keeps rising while PLD burden eases after the visible peak.
   - Do not label every widening visual gap as worsening; burden direction controls interpretation.
 */
+function aaLocationStateKey(key){return key+':'+(aaLastAtmosphereCoordinates||'unverified');}
 function getPpdState(){
   try{
-    return JSON.parse(localStorage.getItem('airawarePpdState') || '{}');
+    return JSON.parse(localStorage.getItem(aaLocationStateKey('airawarePpdState')) || '{}');
   }catch(e){ return {}; }
 }
 function setPpdState(s){
-  try{ localStorage.setItem('airawarePpdState', JSON.stringify(s || {})); }catch(e){}
+  try{ localStorage.setItem(aaLocationStateKey('airawarePpdState'), JSON.stringify(s || {})); }catch(e){}
 }
 
 function getTransitionHistory(){
   try{
-    const h=JSON.parse(localStorage.getItem('airawareTransitionHistory') || '[]');
+    const h=JSON.parse(localStorage.getItem(aaLocationStateKey('airawareTransitionHistory')) || '[]');
     return Array.isArray(h) ? h : [];
   }catch(e){ return []; }
 }
@@ -3284,7 +3563,7 @@ function pushTransitionHistory(type, status, level){
     let h=getTransitionHistory();
     h.push({type,status,level,at:now});
     h=h.filter(x => x && x.at && (now - x.at) <= 6*60*60*1000);
-    localStorage.setItem('airawareTransitionHistory', JSON.stringify(h));
+    localStorage.setItem(aaLocationStateKey('airawareTransitionHistory'), JSON.stringify(h));
   }catch(e){}
 }
 
@@ -3518,6 +3797,11 @@ function ensurePpdNoteElement(parentId, noteId){
 }
 
 function updatePpdDisplay(){
+  if(!window.pldMetrics){
+    ['ppdHiBpNote','ppdLoBpNote','ppdEffectNote','ppdVerifyNote'].forEach(id=>document.getElementById(id)?.remove());
+    document.getElementById('airResponsePattern')?.classList.remove('active');
+    return {active:false,status:'Insufficient data'};
+  }
   const ppd=detectPostPeakDivergence();
 
   const gaugeNote=document.getElementById('pldGaugeNote');
@@ -3541,11 +3825,11 @@ function updatePpdDisplay(){
     }
   }
 
+  ['ppdHiBpNote','ppdLoBpNote','ppdEffectNote'].forEach(id=>document.getElementById(id)?.remove());
   if(ppd.active){
-    const cards=[...document.querySelectorAll('.bpCard,.riskCard,.trafficCard,.miniCard,.statCard,.box,.card')];
-    const hiCard=cards.find(c=>/High BP/i.test(c.innerText||''));
-    const loCard=cards.find(c=>/Low BP/i.test(c.innerText||''));
-    const effectCard=cards.find(c=>/^Effect/i.test((c.innerText||'').trim()));
+    const hiCard=document.getElementById('highBp')?.closest('.box');
+    const loCard=document.getElementById('lowBp')?.closest('.box');
+    const effectCard=document.getElementById('bpEffect')?.closest('.box');
 
     const isRecovery = ppd.type==='PPD-Recovery Watch';
     const isRise = ppd.type==='Post-Peak Divergence' || ppd.type==='PPD-Rise Active' || ppd.type==='PPD-Rise Watch';
@@ -3583,6 +3867,7 @@ function updatePpdDisplay(){
     ppd.transitionPattern='Flip-Flop Transition';
   }
 
+  try{ renderAirResponsePpdInsight(ppd); }catch(e){}
   return ppd;
 }
 
@@ -3718,7 +4003,7 @@ function updatePpdDisplay(){
       const r=await fetch(LICENSE_ENDPOINT,{
         method:'POST',
         headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({licenseKey, deviceId, appVersion:'v82r17'})
+        body:JSON.stringify({licenseKey, deviceId, appVersion:'v82r18'})
       });
       const data=await r.json().catch(()=>({}));
       if(r.ok && data.ok && data.valid){
@@ -3778,5 +4063,6 @@ function updatePpdDisplay(){
 })();
 </script>
 
+<script src="location-experience.js"></script>
 </body>
 </html>
